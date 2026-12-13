@@ -1,0 +1,3 @@
+# Optional: better semantic dedup/search using a small local CPU model (~90 MB, downloaded once).
+# Without it the app uses a built-in hashed n-gram embedding.
+fastembed>=0.3

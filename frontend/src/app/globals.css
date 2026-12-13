@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* Design tokens: dark command-centre neutrals; colour is reserved for meaning. */
+:root {
+  --bg: #0b0f14;
+  --surface: #11161d;
+  --surface-2: #171d26;
+  --surface-3: #1f2630;
+  --border: #252d38;
+  --border-strong: #344050;
+  --text: #e6ebf1;
+  --text-muted: #9aa6b4;
+  --text-faint: #6b7787;
+  --focus: #7aa2ff;
+
+  /* semantic node coding (blueprint 4.2) - all >= 4.5:1 on --surface */
+  --c-concept: #8ea2ff;   /* indigo/blue  */
+  --c-decision: #34d399;  /* emerald      */
+  --c-system: #5eead4;    /* teal         */
+  --c-question: #fbbf24;  /* amber        */
+  --c-claim: #c4b5fd;     /* soft violet  */
+  --c-conflict: #f87171;  /* crimson      */
+  --c-live: #ef4444;
+
+  --e-depends: #93c5fd;
+  --e-muted: #64748b;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-concept: var(--c-concept);
+  --color-decision: var(--c-decision);
+  --color-system: var(--c-system);
+  --color-question: var(--c-question);
+  --color-claim: var(--c-claim);
+  --color-conflict: var(--c-conflict);
+  --color-live: var(--c-live);
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--c-concept) 35%, transparent); }
+
+/* Tailwind v4 preflight resets buttons to the default cursor: restore the pointer affordance. */
+@layer base {
+  button:not(:disabled), [role="button"], [role="tab"], [role="menuitem"], summary, select,
+  input[type="checkbox"], input[type="radio"], input[type="range"], label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) {
+    cursor: pointer;
+  }
+  button, a, input, select { touch-action: manipulation; }
+}
+
+/* Subtle depth for floating panels (inspector, menus, legend). One elevation step, not decoration. */
+.elev { box-shadow: 0 8px 24px -8px rgb(0 0 0 / .55), 0 0 0 1px rgb(255 255 255 / .02) inset; }
+
+/* Keyboard hint chip */
+.kbd {
+  display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem; padding: 0 .25rem;
+  border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 4px;
+  font: 500 10px/1 var(--font-mono); color: var(--text-muted); background: var(--surface-3);
+}
+
+/* thin scrollbars inside dense panels */
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+
+@keyframes node-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-concept) 55%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+@keyframes rec { 50% { opacity: .35; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+.anim-node-in { animation: node-in .32s cubic-bezier(.2,.8,.2,1) both, ring 1.4s ease-out .1s 2; }
+.anim-rec { animation: rec 1.2s ease-in-out infinite; }
+.anim-toast { animation: toast-in .22s ease-out both; }
+.anim-pop { animation: pop-in .16s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-node-in, .anim-rec, .anim-toast, .anim-pop { animation: none; }
+  .react-flow__node { transition: none !important; }
+}
+
+/* React Flow theming */
+.react-flow { --xy-background-color: var(--bg); --xy-edge-label-background-color: var(--surface-2); --xy-edge-label-color: var(--text-muted); }
+.react-flow__node { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.react-flow__node.dragging { transition: none; }
+.react-flow__controls { box-shadow: none; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.react-flow__controls-button { background: var(--surface-2); border-bottom: 1px solid var(--border); fill: var(--text-muted); }
+.react-flow__controls-button:hover { background: var(--surface-3); }
+.react-flow__minimap { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+.react-flow__edge-textbg { fill: var(--surface-2); }
+.react-flow__edge-text { fill: var(--text-muted); font-size: 10px; font-family: var(--font-mono); }
+.react-flow__attribution { display: none; }
